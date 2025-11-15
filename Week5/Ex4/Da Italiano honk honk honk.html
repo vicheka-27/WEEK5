@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Bella Italia Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #FFF8F0, #FFFDF9);
+      color: #000000;
+      font-size: 18px;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: 200px 1fr; 
+      height: 100vh;
+      border-top: 5px solid #2D7A3E;
+    }
+    .sidebar {
+      background: linear-gradient(to bottom, #1F4529, #1A1A1A); 
+      padding: 20px;
+      border-right: 4px solid #2D7A3E;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      font-size: 28px;
+      padding-bottom: 10px;
+    }
+    .flag-stripe {
+      display: flex;
+      height: 8px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .flag-stripe .green {
+      flex: 1;
+      background: #009246;
+    }
+    .flag-stripe .white {
+      flex: 1;
+      background: #FFFFFF;
+    }
+    .flag-stripe .red {
+      flex: 1;
+      background: #CE2B37;
+    }
+    .sidebar nav a {
+      display: block;
+      text-decoration: none;
+      color: #FFFFFF;
+      padding: 12px 10px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+    .sidebar nav a:hover {
+      color: #fff;
+      background: #FF0000;
+      border-radius: 5px;
+      padding-left: 15px;
+      border-left: 3px solid #2D7A3E;
+    }
+    .main {
+      padding: 20px;
+      overflow-y: auto;
+      background: linear-gradient(to bottom, rgba(255, 0, 0, 0.03), transparent);
+    }
+    .header h1 {
+      color: #FF0000;
+      margin-bottom: 5px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      font-size: 42px;
+      border-bottom: 4px solid #2D7A3E;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .header p {
+      color: #333333;
+      margin-bottom: 20px;
+      font-style: italic;
+      font-size: 20px;
+      margin-top: 15px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+      justify-items: center;
+    }
+    .card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 1 1 200px;
+      max-width: 300px;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      border-top: 3px solid #2D7A3E;
+      border-bottom: 3px solid #FF0000;
+      border-left: 1px solid #e0e0e0;
+      border-right: 1px solid #e0e0e0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(45,122,62,0.2);
+      border-top-color: #FF0000;
+      border-bottom-color: #2D7A3E;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 250px;
+      object-fit: cover;
+      object-position: center;
+    }
+    .card p {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #000000;
+      font-size: 22px;
+    }
+    .btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, #2D7A3E, #1F5A2C);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 5px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 18px;
+      border: 2px solid #2D7A3E;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #FF0000, #CC0000);
+      border-color: #FF0000;
+      color: white;
+      transform: scale(1.05);
+    }
+    h2 {
+      color: #FF0000;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      font-size: 32px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #2D7A3E;
+    }
+    #visit {
+      background: linear-gradient(to bottom right, #FFFFFF, #FFFEF9);
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 30px;
+      text-align: center;
+      border: 2px solid #FF0000;
+      box-shadow: 0 6px 12px rgba(255,0,0,0.15);
+    }
+    #visit h2 {
+      color: #FF0000;
+      text-shadow: none;
+    }
+    #visit h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #visit p {
+      color: #333333;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+    
+    @media (min-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>La Bella Italia</h2>
+      <div class="flag-stripe">
+        <div class="green"></div>
+        <div class="white"></div>
+        <div class="red"></div>
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#specials">Menu</a>
+        <a href="#visit">Visit Us</a>
+        <a href="#">Contact</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="header">
+        <h1>Benvenuti a La Bella Italia</h1>
+        <p>Authentic Italian cuisine, handmade pasta, wood-fired pizza and a warm atmosphere to enjoy la dolce vita.</p>
+      </header>
+      <section id="specials">
+        <h2>Our Specialties</h2>
+        <div class="gallery">
+          <div class="card">
+            <img src="https://au.ooni.com/cdn/shop/articles/20220211142645-margherita-9920.jpg?v=1737368217&width=1080" alt="Pizza Margherita">
+            <p>Pizza Margherita</p>
+          </div>
+          <div class="card">
+            <img src="https://thestayathomechef.com/wp-content/uploads/2020/03/Pasta-Carbonara-2-3-scaled.jpg" alt="Pasta Carbonara">
+            <p>Pasta Carbonara</p>
+          </div>
+          <div class="card">
+            <img src="https://static01.nyt.com/images/2017/04/05/dining/05COOKING-TIRAMISU1/05COOKING-TIRAMISU1-threeByTwoMediumAt2X-v2.jpg" alt="Tiramisu">
+            <p>Tiramisù</p>
+          </div>
+          <div class="card">
+            <img src="https://www.mashed.com/img/gallery/unique-italian-foods-you-need-to-try-before-you-die/cannoli-1667842763.webp" alt="Cannoli">
+            <p>Cannoli</p>
+          </div>
+        </div>
+      </section>
+      <section id="visit">
+        <h2>Visita il Nostro Ristorante</h2>
+        <p>Via Roma 202, Quartiere Centro</p>
+        <p>Open: 11 AM - 10 PM</p>
+        <p>Reservations recommended for dinner</p>
+        <a href="https://youtu.be/dQw4w9WgXcQ?si=JA9CCbA66fGhewxl" target="_blank" class="btn">Get Directions</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
